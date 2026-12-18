@@ -28,6 +28,7 @@ const notices =
   licenses.join('\n\n') + '\n\nGSAP 3.15.0 © GreenSock. https://gsap.com/standard-license/'
 const js = scripts[0].code.replaceAll(/<\/script/gi, '<\\/script')
 const html = (await readFile('index.html', 'utf8'))
+  .replace(/<link rel="preload" as="image" [^>]+>/g, '')
   .replace('</head>', () => '<style>' + css.source + '</style>\n</head>')
   .replace(
     /<script type="module" src="[^"]+"><\/script>/,

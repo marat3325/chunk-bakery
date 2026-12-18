@@ -8,13 +8,10 @@ import { Word, Logo, Stamp, Markup, Icon } from './Brand'
 import { mount } from './motion'
 import { CookieButton, Conveyor } from './Controls'
 import { key, count, change, restore, save, names } from './box'
-import original from './assets/cookie.webp'
-import green from './assets/pistachio.webp'
-import dark from './assets/double.webp'
+import { CookiePhoto, previews } from './CookiePhoto'
 import table from './assets/table.webp'
-import inside from './assets/filling.webp'
+import inside from './assets/web/filling.webp'
 
-const photos = [original, green, dark]
 const flavours = [
   {
     title: (
@@ -168,7 +165,7 @@ function Drawer({ box, update, dialog, choose }) {
                 (qty, i) =>
                   qty > 0 && (
                     <div className="row" key={i}>
-                      <img src={photos[i]} alt="" />
+                      <img src={previews[i]} alt="" />
                       <div>
                         <h3>{names[i]}</h3>
                         <div className="stepper">
@@ -268,7 +265,7 @@ export default function App() {
   }
   const product = flavours[flavor]
   const step = (delta) => {
-    setTarget((v) => (v + delta + photos.length) % photos.length)
+    setTarget((v) => (v + delta + previews.length) % previews.length)
   }
   useLayoutEffect(() => {
     if (rolling || target === flavor) return
@@ -304,7 +301,7 @@ export default function App() {
     setAdded(true)
     clearTimeout(timer.current)
     timer.current = setTimeout(() => setAdded(false), 1450)
-    controller.current.toss(photos[flavor])
+    controller.current.toss(previews[flavor])
   }
   useEffect(() => {
     try {
@@ -382,10 +379,9 @@ export default function App() {
           <div className="pastry" ref={bind('pastry')} aria-hidden="true">
             <div className="shadow" ref={bind('shadow')} />
             <div className="whole" ref={bind('whole')}>
-              <img ref={bind('cookie')} fetchPriority="high" alt="" src={original} />
+              <CookiePhoto index={0} bind={bind} />
             </div>
             <Conveyor
-              photos={photos}
               bind={bind}
               flavor={flavor}
               flavours={flavours}
@@ -438,7 +434,7 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              <CookieButton disabled={box[flavor] >= 99} onClick={add} image={photos[flavor]}>
+              <CookieButton disabled={box[flavor] >= 99} onClick={add} image={previews[flavor]}>
                 {box[flavor] >= 99 ? 'Уже 99 штук' : added ? 'В коробке' : 'В коробку'}
               </CookieButton>
               <span className="weight">120 г / шт.</span>

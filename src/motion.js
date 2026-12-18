@@ -49,7 +49,7 @@ export function mount(ref, logo, setChapter, step, setZoomed) {
   const listen = (el, event, cb) =>
     el.addEventListener(event, cb, { signal: controller.signal, passive: true })
   const bench = workshop(ref.tools, reduced, listen, invalidate)
-  const stopIntro = bake(ref, reduced, bench.ready)
+  const stopIntro = bake(ref, reduced)
   const letters = Array.from(hero.querySelectorAll('h1 path'))
   const [lineOne, lineTwo] = story.children
   const chrome = Array.from(
@@ -308,7 +308,9 @@ export function mount(ref, logo, setChapter, step, setZoomed) {
     shop.style.transform =
       'translate3d(' + (1 - ready) * 9 + '%,0,0) rotate(' + -4 * (1 - ready) + 'deg)'
     progress.style.transform = 'scaleX(' + (1 + p) / 3 + ')'
-    const hasModel = renderer && crack > 0
+    // An early scroll can beat both the 3D module and the cut texture.
+    if (crack > 0 && !renderer) renderer = fallback(ref)
+    const hasModel = crack > 0
     opacity(canvas, hasModel && !renderer.flat ? 1 : 0)
     const display = smooth(1.58, 1.81, p)
     opacity(ref.display, display)
@@ -447,21 +449,22 @@ export function mount(ref, logo, setChapter, step, setZoomed) {
   })
   listen(canvas, 'webglcontextlost', () => {
     renderer?.dispose()
-    renderer = fallback(ref)
+    renderer = null
     invalidate()
   })
-  Promise.all([import('./model'), ref.cookie.decode(), ref.inside.decode()])
+  Promise.all([import('./model'), ref.face.decode(), ref.inside.decode()])
     .then(([module]) => {
       if (done) return
-      renderer = module.model(canvas, ref.cookie, ref.inside)
-      renderer.draw(w, h, w / 2, h / 2, initial, 0, 0)
+      const model = module.model(canvas, ref.face, ref.inside)
+      model.draw(w, h, w / 2, h / 2, initial, 0, 0)
+      renderer?.dispose()
+      renderer = model
+      renderKey = ''
       invalidate()
     })
     .catch(() => {
-      if (!done) {
-        renderer = fallback(ref)
-        invalidate()
-      }
+      // The inline split remains usable offline or without WebGL.
+      if (!done) invalidate()
     })
   return {
     go,

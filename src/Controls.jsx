@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { rolling } from './rolling'
-import chocolate from './assets/cookie.webp'
+import { CookiePhoto, previews } from './CookiePhoto'
 
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -16,7 +16,7 @@ export function CookieButton({ stationary, ...props }) {
     )
   return <RollingButton {...props} />
 }
-function RollingButton({ children, image = chocolate, disabled, onClick }) {
+function RollingButton({ children, image = previews[0], disabled, onClick }) {
   const button = useRef(),
     roll = useRef()
   useLayoutEffect(() => {
@@ -84,7 +84,7 @@ function RollingButton({ children, image = chocolate, disabled, onClick }) {
   )
 }
 
-export function Conveyor({ photos, flavours, flavor, chapter, bind, finish }) {
+export function Conveyor({ flavours, flavor, chapter, bind, finish }) {
   const rail = useRef(),
     prev = useRef(flavor),
     motion = useRef()
@@ -152,8 +152,10 @@ export function Conveyor({ photos, flavours, flavor, chapter, bind, finish }) {
   return (
     <div className="presentation" ref={bind('display')}>
       <div className="rail" ref={rail}>
-        {photos.map((src) => (
-          <img key={src} alt="" src={src} fetchPriority="low" />
+        {flavours.map((_, index) => (
+          <div key={index}>
+            <CookiePhoto index={index} />
+          </div>
         ))}
       </div>
     </div>

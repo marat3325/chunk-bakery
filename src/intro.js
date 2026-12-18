@@ -1,5 +1,5 @@
 // The inline dial is already on screen while the entry module is loading.
-export function bake({ cookie, table, tools }, reduced, propsReady) {
+export function bake({ cookie, face, table, tools }, reduced) {
   const oven = document.getElementById('oven')
   const root = document.documentElement
   if (!oven) return () => {}
@@ -12,10 +12,11 @@ export function bake({ cookie, table, tools }, reduced, propsReady) {
   let raf,
     closed = false,
     loaded = 0
-  const assets = [table, cookie, ...tools.querySelectorAll('img')].map((img) =>
+  // The worktop has its own 2D fallback. Don't gate the menu on its GLB.
+  const assets = [table, cookie, face, ...tools.querySelectorAll('img')].map((img) =>
     img.decode().catch(() => null),
   )
-  assets.push(document.fonts.ready, propsReady)
+  assets.push(document.fonts.ready)
   for (const a of assets) a.then(() => loaded++)
   const open = (instant = false) => {
     if (closed) return
@@ -42,7 +43,7 @@ export function bake({ cookie, table, tools }, reduced, propsReady) {
   function tick(now) {
     const dt = now - start
     const value =
-      dt > 3400
+      dt > 2100
         ? 100
         : Math.floor(Math.min(1, dt / 1320, 0.2 + (0.8 * loaded) / assets.length) * 100)
     meter.style.strokeDashoffset = 100 - value

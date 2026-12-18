@@ -341,6 +341,7 @@ h1 > svg {
 .whole,
 .presentation,
 .detail,
+.rail img,
 .whole img {
   position: absolute;
   inset: 0;
@@ -351,13 +352,19 @@ h1 > svg {
 }
 .shadow {
   border-radius: 50%;
-  background: #1c0802;
   box-shadow:
     0.7vw 1.4vw 1.9vw #0d0302b8,
     0.35vw 0.45vw 0.48vw #1a0604bb;
-  transform: scale(0.973) translate(0.46vw, 0.75vw);
+  transform: scale(0.953) translate(0.2vw, 0.36vw);
 }
-.whole img {
+.fullPhoto {
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+.fullPhoto[data-ready] {
+  opacity: 1;
+}
+.whole {
   animation: land 1.12s var(--fast) both;
 }
 @keyframes land {

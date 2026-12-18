@@ -163,7 +163,7 @@
   position: absolute;
   inset: 0;
 }
-.rail img {
+.rail > div {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -180,7 +180,7 @@
   .shop .cta {
     font-size: clamp(15px, 4.1vw, 21px);
   }
-  .rail img {
+  .rail > div {
     filter: drop-shadow(2px 4px 3px #47140659) drop-shadow(6px 11px 8px #42100454);
   }
 }

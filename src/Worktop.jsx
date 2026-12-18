@@ -39,7 +39,7 @@ export function workshop(element, reduced, listen, invalidate) {
   const canvas = element.querySelector('.studio')
   let renderer,
     disposed = false
-  const ready = import('./studio')
+  import('./studio')
     .then((m) => m.studio(canvas))
     .then((studio) => {
       if (disposed) {
@@ -337,7 +337,6 @@ export function workshop(element, reduced, listen, invalidate) {
   }
   return {
     draw,
-    ready,
     resize,
     dispose() {
       disposed = true

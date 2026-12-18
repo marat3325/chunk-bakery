@@ -29,6 +29,7 @@ export function fallback(ref) {
   }
   const sides = [-1, 1].map((sign) => {
     const img = ref.cookie.cloneNode()
+    if (ref.face.hasAttribute('data-ready')) img.src = ref.face.src
     const end = sign > 0 ? '100%' : '0%'
     img.style.cssText =
       'position:absolute;width:100%;height:100%;object-fit:contain;filter:drop-shadow(4px 6px 5px #14060199);clip-path:polygon(' +

@@ -1,0 +1,360 @@
+/* The rubber stamp and the table share one entrance cue. */
+[data-baking] .stage *,
+[data-baking] .stage *::before {
+  animation-play-state: paused !important;
+}
+.worktop,
+.sunlight,
+.sprinkles,
+.flavorInk,
+.flavorBand {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+.worktop {
+  z-index: 1;
+}
+.worktop:has(.held) {
+  z-index: 5;
+}
+.sunlight {
+  width: 135%;
+  height: 145%;
+  top: -20%;
+  left: -14%;
+  background: linear-gradient(
+    129deg,
+    transparent 26%,
+    rgba(255, 179, 92, 0.1) 42%,
+    rgba(255, 178, 96, 0.04) 56%,
+    transparent 62%
+  );
+  mix-blend-mode: screen;
+}
+.sprinkles {
+  z-index: 2;
+}
+.utensil {
+  --height: 0;
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  min-height: auto;
+  isolation: isolate;
+  transition: none;
+  transform: translateZ(0);
+  user-select: none;
+  will-change: translate, rotate, scale;
+  animation: place 0.94s var(--fast) both;
+}
+@keyframes place {
+  from {
+    transform: translate3d(-4%, 9%, 0) rotate(-9deg) scale(1.1);
+  }
+}
+.utensil:active,
+.utensil.held {
+  cursor: grabbing;
+  z-index: 3;
+}
+.utensil img {
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  filter: brightness(0.89) saturate(0.93) drop-shadow(2px 4px 2px #180902aa)
+    drop-shadow(
+      calc(4px + var(--height) * 9px) calc(6px + var(--height) * 12px)
+        calc(6px + var(--height) * 6px) #170700aa
+    );
+}
+.studio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 4px #16050068);
+}
+.worktop[data-models] .utensil img {
+  visibility: hidden;
+}
+.worktop[data-models] .utensil {
+  animation: none;
+}
+.whisk {
+  --size: min(44vw, 73vh);
+  width: var(--size);
+  aspect-ratio: 3;
+  left: calc(16.3% - var(--size) * 0.5);
+  top: calc(4.1% - var(--size) / 6);
+}
+.spoon {
+  --size: min(12vw, 20vh);
+  width: var(--size);
+  aspect-ratio: 0.314;
+  left: calc(36% - var(--size) * 0.5);
+  top: calc(95.5% - var(--size) / 0.628);
+}
+.shard,
+.piece {
+  aspect-ratio: 1;
+}
+.shard {
+  width: min(6.8vw, 11vh);
+  left: 46.6%;
+  top: 57.5%;
+}
+.piece {
+  width: min(4.8vw, 8vh);
+  left: 65%;
+  top: 88.4%;
+}
+.utensil > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: contain;
+}
+.productHit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: none;
+}
+.worktop[inert] button,
+.productHit:disabled {
+  pointer-events: none;
+}
+.hero {
+  pointer-events: none;
+}
+.hero:not([inert]) .cta {
+  pointer-events: auto;
+}
+.hero h1 {
+  overflow: hidden;
+  animation: none;
+}
+.hero h1 svg {
+  animation: rise 0.89s var(--fast) both;
+}
+.hero h1 path {
+  transform-origin: 50% 0;
+  transform-box: fill-box;
+}
+@keyframes rise {
+  from {
+    translate: 0 104%;
+    rotate: 3deg;
+  }
+  to {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+.hero .cta {
+  animation: entry 0.8s 0.08s var(--fast) backwards;
+}
+.hero .cta:active {
+  scale: 0.96;
+}
+.cta:focus-visible {
+  outline-color: var(--cream);
+}
+[data-paper] .cta:focus-visible,
+dialog .cta:focus-visible {
+  outline-color: var(--dark);
+}
+.seal {
+  transition:
+    scale 0.54s var(--fast),
+    rotate 0.54s var(--fast);
+}
+.stage:has(.productHit:hover) .seal {
+  scale: 1.08;
+  rotate: -13deg;
+}
+.chapter1 .productHit {
+  cursor: zoom-in;
+}
+[data-zoom] .productHit {
+  cursor: zoom-out;
+}
+.storyText,
+.story h2 {
+  will-change: transform;
+}
+
+.flavorBand,
+.flavorBg {
+  clip-path: none;
+  will-change: translate;
+}
+.flavorInk:before,
+.flavorBg:before,
+.flavorBand:before {
+  content: '';
+  position: absolute;
+  left: calc(100% - 1px);
+  width: 4.5vmin;
+  top: 0;
+  bottom: 0;
+  background: inherit;
+  mask: radial-gradient(circle 4.4vmin at left center, #000 98%, transparent 100%) 0 0 / 100%
+    8.8vmin repeat-y;
+}
+.flavorBg {
+  transition: none;
+}
+.flavorInk {
+  background: var(--flavor);
+}
+.roll {
+  display: inline-grid;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.32;
+  vertical-align: middle;
+}
+.roll > span {
+  grid-area: 1/1;
+  display: block;
+  transition: transform 0.32s var(--fast);
+  white-space: nowrap;
+}
+.roll > span + span {
+  transform: translateY(110%) rotate(4deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  nav button:hover .roll span:first-child {
+    transform: translateY(-110%) rotate(-4deg);
+  }
+  nav button:hover .roll span + span {
+    transform: none;
+  }
+}
+/* Stop the enlarged wordmark at the wrapper edge, even mid-sweep. */
+.wrapperMark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+}
+[data-crossing] :is(.logo, .wideNav button, .boxButton, .hamburger, .progress) {
+  color: var(--cream);
+  transition: color 80ms linear;
+  --ink: var(--dark);
+}
+[data-crossing] [data-ink]:is(.logo, .wideNav button, .boxButton, .hamburger, .progress) {
+  color: var(--dark);
+  --ink: var(--flavor);
+}
+[data-crossing] button[data-ink]:before {
+  background: var(--dark);
+}
+.sunlight > div {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    119deg,
+    transparent 24%,
+    #ffba7316 39%,
+    transparent 45%,
+    #fda75c15 48%,
+    transparent 63%
+  );
+  animation: afternoon 9s ease-in-out alternate 4;
+}
+@keyframes afternoon {
+  from {
+    translate: -23% 0;
+    opacity: 0.54;
+  }
+  to {
+    translate: 12% 0;
+    opacity: 1;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .whisk {
+    --size: 60vw;
+    left: 77%;
+    top: calc(26% - 10vw);
+  }
+  .hero .cta {
+    position: absolute;
+  }
+  .spoon {
+    --size: 21vw;
+    left: -9%;
+    top: calc(72.3% - var(--size) / 0.628);
+  }
+  .shard {
+    width: 11vw;
+    left: 24%;
+    top: 63.5%;
+  }
+  .piece {
+    width: 8.7vw;
+    left: 90%;
+    top: 46%;
+  }
+  .chapter1 .storyText {
+    top: 69.8%;
+  }
+  .chapter1 .productHit {
+    top: 1.5%;
+  }
+}
+@media (max-height: 660px) and (max-aspect-ratio: 1/1) {
+  .story h2 {
+    font-size: 4.5svh;
+  }
+  .chapter1 .storyText {
+    top: 70%;
+  }
+  .story h2 {
+    top: 11.5%;
+  }
+  .spoon {
+    --size: 18vw;
+    left: -8%;
+    top: calc(74% - var(--size) / 0.628);
+  }
+}
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .whisk {
+    --size: 62vh;
+    top: -8vh;
+  }
+  .shard {
+    left: 45vw;
+    top: 64vh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 svg,
+  .utensil,
+  .flavourCopy h2,
+  .flavourCopy p,
+  .flavorInk {
+    animation: none !important;
+  }
+  .roll span {
+    transform: none !important;
+  }
+  .roll span + span {
+    display: none;
+  }
+}

@@ -1,0 +1,141 @@
+.locked {
+  overflow: hidden;
+}
+dialog {
+  margin: 0 0 0 auto;
+  height: 100%;
+  width: min(100vw, 510px);
+  max-width: none;
+  max-height: none;
+  background: var(--cream);
+  color: var(--dark);
+  border: 0;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+dialog[open] {
+  animation: enterBox 0.5s var(--fast);
+}
+dialog::backdrop {
+  background: #15070297;
+  backdrop-filter: blur(5px);
+  animation: veil 0.35s;
+}
+dialog.closing {
+  animation: leaveBox 0.265s ease-in both;
+}
+dialog.closing::backdrop {
+  animation: veil 0.265s reverse both;
+}
+@keyframes enterBox {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes leaveBox {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+}
+.drawer {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: clamp(24px, 4vw, 43px) clamp(19px, 4vw, 36px) max(24px, env(safe-area-inset-bottom));
+  --ink: var(--cream);
+}
+.drawerTitle,
+.row,
+.total,
+.stepper {
+  display: flex;
+  align-items: center;
+}
+.drawerTitle,
+.total {
+  justify-content: space-between;
+}
+.drawerTitle {
+  margin-bottom: 24px;
+}
+.drawer h2 {
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 820;
+  letter-spacing: -0.04em;
+}
+.drawer h3 {
+  font-weight: 700;
+  font-size: clamp(18px, 4vw, 23px);
+  letter-spacing: -0.03em;
+}
+.drawer .round {
+  height: 46px;
+}
+.drawer .cta {
+  font-size: 18px;
+  min-height: 58px;
+  justify-content: space-between;
+}
+
+.rows {
+  margin-bottom: auto;
+}
+.empty {
+  margin: auto;
+  text-align: center;
+  padding: 48px 0;
+}
+.empty > svg {
+  margin: 0 auto 18px;
+  width: 94px;
+}
+.empty small {
+  display: block;
+  margin-top: 18px;
+}
+.empty p {
+  margin-top: 8px;
+  max-width: 260px;
+  line-height: 1.35;
+}
+.row {
+  gap: 18px;
+  padding: 20px 0;
+  border-top: 1px solid #45221555;
+}
+.row img {
+  width: 22%;
+  filter: drop-shadow(2px 6px 5px #44130036);
+}
+.stepper {
+  gap: 7px;
+  margin: 6px 0 -6px -9px;
+  font-size: 16px;
+}
+.stepper button,
+.row .remove {
+  width: 38px;
+}
+
+.remove {
+  margin-left: auto;
+}
+.total {
+  padding: 22px 0;
+  border-top: 1px solid;
+  font-size: 19px;
+  letter-spacing: -0.03em;
+}
+.drawer small {
+  text-align: center;
+  margin-top: 14px;
+}
+.drawer .textBtn {
+  font-size: 17px;
+  margin-top: 6px;
+}

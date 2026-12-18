@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru" data-baking>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#25120a" />
+    <meta
+      name="description"
+      content="CHUNK — большое печенье с хрустящим краем и мягкой серединкой. Разломи, выбери вкус и собери свою коробку."
+    />
+    <link rel="icon" href="./mark.svg" />
+    <title>CHUNK — Печенье с шоколадом</title>
+    <style>
+      #oven {
+        position: fixed;
+        z-index: 100;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: #ff682d;
+        color: #2b150d;
+        touch-action: pan-y;
+        overflow: hidden;
+      }
+      #oven > div {
+        display: grid;
+        justify-items: center;
+        gap: clamp(18px, 4vmin, 44px);
+        transition:
+          transform 0.38s cubic-bezier(0.55, 0.03, 0.68, 0.16),
+          opacity 0.28s;
+      }
+      #oven svg {
+        width: clamp(175px, 32vmin, 420px);
+        display: block;
+        overflow: visible;
+      }
+      #oven .readout {
+        font:
+          800 clamp(23px, 3.2vmin, 48px)/1 'Onest Variable',
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.04em;
+      }
+      #oven .dial {
+        transform-origin: center;
+        transform: rotate(-90deg);
+      }
+      #oven .face {
+        transform-origin: 150px 150px;
+        animation: rollIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      #oven .typing {
+        transform-origin: 150px 150px;
+        animation: round 16s linear infinite;
+      }
+      #oven .bite {
+        transform-box: fill-box;
+        transform-origin: center;
+        transform: scale(0);
+        transition: transform 0.13s ease;
+      }
+      #oven .bite.taken {
+        transform: scale(1);
+      }
+      #oven .skip {
+        position: absolute;
+        right: 4.35vw;
+        bottom: 4vh;
+        color: inherit;
+        font:
+          600 14px 'Onest Variable',
+          sans-serif;
+        border: 0;
+        background: none;
+        padding: 12px;
+        cursor: pointer;
+      }
+      #oven.open > div {
+        transform: scale(0.67) rotate(-18deg);
+        opacity: 0;
+      }
+      #oven.open .skip {
+        opacity: 0;
+      }
+      @keyframes round {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes rollIn {
+        from {
+          transform: rotate(-90deg) scale(0.55);
+        }
+        70% {
+          transform: rotate(9deg) scale(1.05);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #oven {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="oven" role="status" aria-label="Готовим печенье">
+      <div>
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <defs>
+            <path id="orbit" d="M150 150m-105 0a105 105 0 1 1 210 0a105 105 0 1 1-210 0" />
+            <mask id="bitten">
+              <circle cx="150" cy="150" r="82" fill="white" />
+              <g fill="black">
+                <g class="bite">
+                  <circle cx="220" cy="92" r="24" />
+                  <circle cx="203" cy="79" r="16" />
+                  <circle cx="232" cy="111" r="20" />
+                </g>
+                <g class="bite">
+                  <circle cx="79" cy="191" r="17" />
+                  <circle cx="96" cy="221" r="26" />
+                  <circle cx="120" cy="232" r="15" />
+                </g>
+                <g class="bite">
+                  <circle cx="228" cy="181" r="22" />
+                  <circle cx="214" cy="207" r="20" />
+                </g>
+              </g>
+            </mask>
+          </defs>
+          <circle
+            class="dial"
+            cx="150"
+            cy="150"
+            r="143"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-opacity=".2"
+            fill="none"
+          />
+          <circle
+            class="dial"
+            id="meter"
+            cx="150"
+            cy="150"
+            r="143"
+            stroke="currentColor"
+            stroke-width="6"
+            stroke-linecap="round"
+            fill="none"
+            pathLength="100"
+            stroke-dasharray="100"
+            stroke-dashoffset="100"
+          />
+          <g
+            class="typing"
+            fill="currentColor"
+            font-family="'Onest Variable',sans-serif"
+            font-weight="900"
+            font-size="23"
+          >
+            <text>
+              <textPath href="#orbit" textLength="653">
+                CHUNK ✳ FRESHLY BAKED ✳ CHUNK ✳ FRESHLY BAKED ✳
+              </textPath>
+            </text>
+          </g>
+          <g class="face" mask="url(#bitten)">
+            <circle cx="150" cy="150" r="82" fill="currentColor" />
+            <g fill="#ff682d" transform="rotate(-12 150 150)">
+              <ellipse cx="133" cy="130" rx="7.6" ry="20" />
+              <ellipse cx="166" cy="130" rx="7.6" ry="20" />
+              <path d="M104 154Q149 176 196 154C186 208 117 211 104 154" />
+              <path d="M92 121l11-2 4 9-9 4ZM134 84l10 2-4 9-8-2ZM180 202l8-9 7 7-9 6Z" />
+            </g>
+          </g>
+        </svg>
+        <span class="readout" aria-hidden="true">0%</span>
+      </div>
+      <button class="skip" type="button">Пропустить</button>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
